@@ -42,31 +42,48 @@ async function callOnce(
   syllabusText: string,
   retryHint?: string,
 ): Promise<string> {
-  const userPrompt = retryHint
-    ? `${buildUserPrompt(rubric, syllabusText)}\n\nLƯU Ý: ${retryHint}`
-    : buildUserPrompt(rubric, syllabusText);
+  const userPrompt = (
+    retryHint
+      ? `${buildUserPrompt(rubric, syllabusText)}\n\nLƯU Ý: ${retryHint}`
+      : buildUserPrompt(rubric, syllabusText)
+  ).trim();
+
+  const systemPrompt = `${SYSTEM_PROMPT}\n\n${buildRubricBlock(rubric)}`.trim();
+
+  if (userPrompt.length === 0 || systemPrompt.length === 0) {
+    throw new ClaudeEvaluationError(
+      "EMPTY_INPUT",
+      `Empty prompt before sending to Claude (user=${userPrompt.length}, system=${systemPrompt.length}).`,
+      "Không tạo được prompt cho AI từ nội dung đề cương. Vui lòng kiểm tra lại file.",
+    );
+  }
 
   const response = await claudeClient().messages.create({
     model: CLAUDE_MODEL,
     max_tokens: CLAUDE_MAX_TOKENS,
-    system: `${SYSTEM_PROMPT}\n\n${buildRubricBlock(rubric)}`,
+    system: systemPrompt,
     messages: [
       {
         role: "user",
-        content: userPrompt,
+        content: [{ type: "text", text: userPrompt }],
       },
     ],
   });
 
-  const block = response.content.find((b) => b.type === "text");
-  if (!block || block.type !== "text") {
+  const text = response.content
+    .filter((b): b is Anthropic.TextBlock => b.type === "text")
+    .map((b) => b.text)
+    .join("\n")
+    .trim();
+
+  if (text.length === 0) {
     throw new ClaudeEvaluationError(
       "INVALID_RESPONSE",
-      "Claude trả về response không có nội dung text.",
-      "Hệ thống AI trả về kết quả không hợp lệ. Vui lòng thử lại.",
+      `Claude trả về response rỗng (stop_reason=${response.stop_reason ?? "unknown"}).`,
+      "Hệ thống AI trả về kết quả rỗng. Vui lòng thử lại.",
     );
   }
-  return block.text;
+  return text;
 }
 
 export async function evaluateSyllabus(
@@ -93,6 +110,13 @@ export async function evaluateSyllabus(
             "RATE_LIMIT",
             `Claude rate limit: ${err.message}`,
             "Hệ thống đang quá tải. Vui lòng thử lại sau ít phút.",
+          );
+        }
+        if (err.status === 400) {
+          throw new ClaudeEvaluationError(
+            "API_ERROR",
+            `Claude API 400: ${err.message}`,
+            "Yêu cầu gửi lên AI không hợp lệ. Vui lòng thử lại với file khác.",
           );
         }
         if (err.status && err.status >= 500) {
