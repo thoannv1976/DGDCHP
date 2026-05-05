@@ -6,6 +6,22 @@ import { getStorage, type Storage } from "firebase-admin/storage";
 
 let adminApp: App | null = null;
 
+function resolveProjectId(): string | undefined {
+  return (
+    process.env.APP_PROJECT_ID ??
+    process.env.GCLOUD_PROJECT ??
+    process.env.GOOGLE_CLOUD_PROJECT ??
+    process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID
+  );
+}
+
+function resolveStorageBucket(): string | undefined {
+  return (
+    process.env.APP_STORAGE_BUCKET ??
+    process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET
+  );
+}
+
 function initAdmin(): App {
   if (adminApp) return adminApp;
   const existing = getApps();
@@ -14,9 +30,9 @@ function initAdmin(): App {
     return adminApp;
   }
 
-  const projectId = process.env.FIREBASE_PROJECT_ID;
-  const storageBucket = process.env.FIREBASE_STORAGE_BUCKET;
-  const saJson = process.env.FIREBASE_SERVICE_ACCOUNT_JSON;
+  const projectId = resolveProjectId();
+  const storageBucket = resolveStorageBucket();
+  const saJson = process.env.APP_SERVICE_ACCOUNT_JSON;
 
   if (saJson && saJson.trim().length > 0) {
     const parsed = JSON.parse(saJson) as {
