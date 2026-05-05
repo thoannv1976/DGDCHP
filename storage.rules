@@ -1,0 +1,13 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /syllabi/{uid}/{allPaths=**} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      // Writes happen exclusively via Admin SDK from the server.
+      allow write: if false;
+    }
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

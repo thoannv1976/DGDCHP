@@ -1,0 +1,53 @@
+ĐỀ CƯƠNG HỌC PHẦN
+Tên học phần: NHẬP MÔN KHOA HỌC MÁY TÍNH
+Mã học phần: CS101
+Số tín chỉ: 3 (2 LT + 1 TH)
+Học kỳ: Học kỳ 1, năm thứ nhất
+
+1. MỤC TIÊU HỌC PHẦN
+Sau khi hoàn thành học phần, sinh viên có khả năng:
+- M1: Hiểu các khái niệm nền tảng của khoa học máy tính (giải thuật, độ phức tạp, biểu diễn dữ liệu).
+- M2: Áp dụng kỹ thuật lập trình cơ bản bằng Python để giải quyết bài toán thực tế.
+- M3: Đánh giá hiệu năng giải thuật đơn giản qua phân tích Big-O.
+- M4: Làm việc nhóm và trình bày giải pháp kỹ thuật bằng văn bản và thuyết trình.
+
+2. CHUẨN ĐẦU RA (THEO BLOOM + CDIO)
+- CĐR1 (Knowledge - Bloom L2): Mô tả được kiến trúc von Neumann, hệ nhị phân, biểu diễn số nguyên/dấu phẩy động.
+- CĐR2 (Apply - Bloom L3, CDIO 2.1): Cài đặt được các giải thuật sắp xếp/tìm kiếm cơ bản bằng Python.
+- CĐR3 (Analyze - Bloom L4, CDIO 2.2): Phân tích được độ phức tạp thời gian/khối lượng của các giải thuật trên.
+- CĐR4 (CDIO 3.1, 3.2): Làm việc nhóm 4-5 sinh viên, viết báo cáo kỹ thuật và thuyết trình.
+
+3. NỘI DUNG HỌC PHẦN
+Tuần 1-2: Lịch sử và kiến trúc máy tính cơ bản, biểu diễn dữ liệu.
+Tuần 3-4: Nhập môn lập trình Python — biến, kiểu dữ liệu, cấu trúc điều khiển.
+Tuần 5-6: Hàm, mô-đun, xử lý ngoại lệ.
+Tuần 7-8: Cấu trúc dữ liệu cơ bản (list, dict, set, tuple).
+Tuần 9-10: Giải thuật sắp xếp (bubble, selection, insertion, merge), tìm kiếm (tuyến tính, nhị phân).
+Tuần 11-12: Độ phức tạp tính toán, ký hiệu Big-O, thực hành benchmark.
+Tuần 13-14: Đồ án nhóm — giải bài toán thực tế.
+Tuần 15: Báo cáo và thuyết trình đồ án.
+
+4. PHƯƠNG PHÁP GIẢNG DẠY
+- Bài giảng tương tác (lecture + Q&A): 30%.
+- Lập trình thực hành tại lớp (live coding + lab): 40%.
+- Học theo dự án (project-based learning): 20%.
+- Học đảo ngược (flipped classroom): 10% — sinh viên xem video trước, lên lớp thảo luận.
+
+5. PHƯƠNG PHÁP ĐÁNH GIÁ
+- Bài tập tuần (10%): kiểm tra CĐR2.
+- Lab giữa kỳ (20%): kiểm tra CĐR2, CĐR3.
+- Bài kiểm tra giữa kỳ trắc nghiệm (15%): CĐR1.
+- Đồ án nhóm cuối kỳ (30%): CĐR2, CĐR3, CĐR4 — có rubric chấm 4 mức.
+- Bài thi cuối kỳ tự luận + lập trình (25%): CĐR1, CĐR2, CĐR3.
+
+6. TÀI LIỆU THAM KHẢO
+[1] Cormen et al., Introduction to Algorithms, 4th ed., MIT Press, 2022.
+[2] Allen B. Downey, Think Python, 3rd ed., O'Reilly, 2024.
+[3] John V. Guttag, Introduction to Computation and Programming Using Python, 3rd ed., MIT Press, 2021.
+[4] Tài liệu nội bộ trường (slide bài giảng), 2025.
+[5] Khoá học Harvard CS50 (cs50.harvard.edu), cập nhật 2025.
+
+7. CHÍNH SÁCH HỌC PHẦN
+- Sinh viên vắng quá 20% buổi học sẽ không được thi cuối kỳ.
+- Cấm sao chép code; vi phạm xử lý theo quy chế trường.
+- Khuyến khích thảo luận nhưng phải nộp bài cá nhân (trừ đồ án nhóm).
